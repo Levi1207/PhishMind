@@ -137,6 +137,22 @@ function initCampaignForm() {
         const templateId = parseInt(document.getElementById('campaign-template').value);
         const targetsText = document.getElementById('campaign-targets').value;
 
+        // Validate inputs
+        if (!name.trim()) {
+            alert('Please enter a campaign name');
+            return;
+        }
+
+        if (!templateId || isNaN(templateId)) {
+            alert('Please select a template');
+            return;
+        }
+
+        if (!targetsText.trim()) {
+            alert('Please enter at least one target email');
+            return;
+        }
+
         // Create campaign
         try {
             const campaignResponse = await fetch(`${API_BASE}/campaigns`, {

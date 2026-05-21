@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Google Accounts</title>
+    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAA7AAAAOwBeShxvQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAM8SURBVFiFxZdLaBNRFIa/O5M0bZrYpFofVcGFj4ULxYWgG0VEEAQXbhQXIm50I7oQBEVEcOVCRRBBBEVEUBRBRPABPnCh4qMqKlgfrW2aNE2aNDOZuS4ySZM0k5lkJgv/1Zw7c+7/zZlz7zkXVlhhBYJYC1T1BLAB2AhsAtYDa4E1QBWwGqgEKoAyoNRbSoAYkABSwCwwA0wBE8AY8BX4BHwAPgDvgXdAGJgGZoEUkPa2zwMpVU0u9iJLEqjqRmArsA3YDmwBtgL1i9l/HowCb4E3wGvgFfASeAm8UNVQ0R0oIgC/iPQDe4A9wE6gzVvfKMwAz4HnwDPgKfAEeKyqoUIcKCaAGuAAsA/oAXYD1UU8XjF8Bx4Cj4AHwH3gnqrOFLKzYgKoAg4Ch4FDQHMRj1UMX4C7wB3gNnBLVWP57qSYAEqBo8Bx4AhQXsRjFcMscAu4DtwAbqhqJNeNiwmgHDgJnAYOAoEiHqsYZoFB4BpwVVVH5ttosQH4gVPAWWB/EY9VDGngPnAFuKyqn+fbYLEBZDgNnAP2FvlYhZIEBoArwCVVHc+1sVIEUAqcAc4D3UU+VqEkgJvAReCSqn7PtaFSBOADTgAXgK4iH6tQ4sB14KKqXlXVRK6NlCIAH3AM6Ae6i3ysQokBV4ELqnpVVeO5NlCKAHzAUaAP2FPkYxVKDLgG9KvqQK4NlCIAH3AY6AX2FflYhRIDrgP9qnpFVWO5NlCKAHzAIaAX2FfkYxVKDLgB9KnqQK4NlCKAUuAg0APsL/KxCiUO3AT6VPWyqsZybaAUAfiBfUAvsK/IxyqUOHAL6FXVS6oay7WBUgTgB/YCvcCBIh+rUOLAbaAXuKiqM7k2UIoAfEA30APsL/KxCiUB3AV6VfWCqs7m2kApAvABu4Ae4GCRj1UoCeAe0KOq51U1mWsDpQjAB+wAeoCDRT5WoSSBQaBHVc+pajLXBkoRgA/YBvQAh4p8rEJJAveB06p6VlVTuTZQigB8QBtwBjhc5GMVShp4AJxW1TOqOpdrA6UIwAe0AqeBo0U+VqGkgYfAKVU9paqpXBv4A+1e3WJmwZNkAAAAAElFTkSuQmCC">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 450px;
+            width: 100%;
+        }
+        .login-box {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 48px 40px 36px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .logo-text {
+            font-size: 24px;
+            color: #202124;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+        .logo-g {
+            color: #4285f4;
+        }
+        .logo-o1 {
+            color: #ea4335;
+        }
+        .logo-o2 {
+            color: #fbbc04;
+        }
+        .logo-g2 {
+            color: #4285f4;
+        }
+        .logo-l {
+            color: #34a853;
+        }
+        .logo-e {
+            color: #ea4335;
+        }
+        .title {
+            font-size: 24px;
+            color: #202124;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #202124;
+            text-align: center;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            font-size: 16px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            outline: none;
+            color: #202124;
+        }
+        input:focus {
+            border-color: #1a73e8;
+            border-width: 2px;
+            padding: 12px 14px;
+        }
+        .forgot {
+            color: #1a73e8;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+        .forgot:hover {
+            text-decoration: underline;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+        }
+        .create-account {
+            color: #1a73e8;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .create-account:hover {
+            text-decoration: underline;
+        }
+        .next-btn {
+            background: #1a73e8;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 9px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            min-width: 80px;
+        }
+        .next-btn:hover {
+            background: #1765cc;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+        }
+        .next-btn:active {
+            background: #1557b0;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            font-size: 12px;
+            color: #5f6368;
+            margin-bottom: 16px;
+        }
+        .footer-links a {
+            color: #5f6368;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .language-select {
+            font-size: 12px;
+            color: #5f6368;
+        }
+        select {
+            border: none;
+            background: none;
+            color: #5f6368;
+            font-size: 12px;
+            cursor: pointer;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <div class="logo">
+                <span class="logo-text">
+                    <span class="logo-g">G</span><span class="logo-o1">o</span><span class="logo-o2">o</span><span class="logo-g2">g</span><span class="logo-l">l</span><span class="logo-e">e</span>
+                </span>
+            </div>
+            <div class="title">Sign in</div>
+            <div class="subtitle">Use your Google Account</div>
+            <form action="/p/{{TARGET_ID}}/submit" method="POST">
+                <input type="email" name="email" placeholder="Email or phone" required autofocus>
+                <input type="password" name="password" placeholder="Enter your password" required>
+                <a href="#" class="forgot">Forgot email?</a>
+                <div style="font-size: 14px; color: #5f6368; margin-bottom: 24px;">
+                    Not your computer? Use Guest mode to sign in privately. <a href="#" style="color: #1a73e8; text-decoration: none;">Learn more</a>
+                </div>
+                <div class="buttons">
+                    <a href="#" class="create-account">Create account</a>
+                    <button type="submit" class="next-btn">Next</button>
+                </div>
+            </form>
+        </div>
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#">Help</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="language-select">
+                <select>
+                    <option>English (United States)</option>
+                    <option>Русский</option>
+                    <option>O'zbek</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in to your Microsoft account</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'><path fill='%23f25022' d='M0 0h11v11H0z'/><path fill='%2300a4ef' d='M12 0h11v11H12z'/><path fill='%237fba00' d='M0 12h11v11H0z'/><path fill='%23ffb900' d='M12 12h11v11H12z'/></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 16px 0;
+        }
+        .logo {
+            padding: 0 48px;
+        }
+        .logo-img {
+            width: 108px;
+            height: 24px;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-box {
+            width: 440px;
+            max-width: 100%;
+        }
+        .card {
+            padding: 44px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.2);
+            background: #fff;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1b1b1b;
+            margin-bottom: 16px;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #1b1b1b;
+            margin-bottom: 24px;
+        }
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 15px;
+            border: 1px solid #8a8886;
+            background: #fff;
+            color: #323130;
+            margin-bottom: 24px;
+            outline: none;
+        }
+        input:hover {
+            border-color: #323130;
+        }
+        input:focus {
+            border-color: #0078d4;
+            border-width: 2px;
+            padding: 7px 11px;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        label {
+            font-size: 15px;
+            color: #1b1b1b;
+            cursor: pointer;
+        }
+        .link {
+            color: #0067b8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        .button-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        .btn-primary {
+            background: #0067b8;
+            color: #fff;
+            border: 1px solid #0067b8;
+            padding: 4px 12px;
+            min-width: 108px;
+            font-size: 15px;
+            cursor: pointer;
+            outline: none;
+        }
+        .btn-primary:hover {
+            background: #005a9e;
+            border-color: #005a9e;
+        }
+        .btn-primary:active {
+            background: #004578;
+            border-color: #004578;
+        }
+        .footer-links {
+            margin-top: 24px;
+        }
+        .footer-links a {
+            display: inline-block;
+            margin-right: 24px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <svg class="logo-img" viewBox="0 0 108 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44.836 4.6v13.8h-5.4V4.6h5.4zm3.598 0v13.8h-5.4V4.6h5.4zm7.196 0v13.8h-5.4V4.6h5.4zm7.196 0v13.8h-5.4V4.6h5.4zm-25.192 0v13.8h-5.4V4.6h5.4zm-7.196 0v13.8h-5.4V4.6h5.4zm-7.196 0v13.8h-5.4V4.6h5.4zm-7.196 0v13.8h-5.4V4.6h5.4z" fill="#737373"/>
+                <path d="M0 0h10.8v10.8H0V0zm12 0h10.8v10.8H12V0zM0 12h10.8v10.8H0V12zm12 0h10.8v10.8H12V12z" fill="#f25022"/>
+            </svg>
+        </div>
+    </div>
+    <div class="container">
+        <div class="login-box">
+            <div class="card">
+                <div class="title">Sign in</div>
+                <form action="/p/{{TARGET_ID}}/submit" method="POST">
+                    <input type="email" name="email" placeholder="Email, phone, or Skype" required autofocus>
+
+                    <div style="margin-bottom: 16px;">
+                        <a href="#" class="link">Can't access your account?</a>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <a href="#" class="link">Sign-in options</a>
+                    </div>
+
+                    <div class="button-row">
+                        <button type="button" class="btn-primary" onclick="showPasswordField()">Next</button>
+                    </div>
+                </form>
+
+                <div id="password-section" style="display: none;">
+                    <form action="/p/{{TARGET_ID}}/submit" method="POST">
+                        <input type="email" name="email" id="email-hidden" style="display: none;">
+                        <input type="password" name="password" placeholder="Password" required>
+
+                        <div style="margin-bottom: 16px;">
+                            <a href="#" class="link">Forgot password?</a>
+                        </div>
+
+                        <div class="button-row">
+                            <button type="submit" class="btn-primary">Sign in</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#" class="link">Create a Microsoft account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPasswordField() {
+            const email = document.querySelector('input[name="email"]').value;
+            if (!email) {
+                alert('Please enter your email');
+                return;
+            }
+            document.getElementById('email-hidden').value = email;
+            document.querySelector('form').style.display = 'none';
+            document.getElementById('password-section').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
