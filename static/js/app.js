@@ -166,7 +166,12 @@ function initCampaignForm() {
                 });
             }
 
-            alert('Campaign created successfully!');
+            // Автоматически запускаем кампанию
+            await fetch(`${API_BASE}/campaigns/${campaign.id}/launch`, {
+                method: 'POST'
+            });
+
+            alert('Campaign created and launched successfully!');
             form.reset();
             switchView('campaigns');
         } catch (error) {
@@ -231,6 +236,7 @@ async function showCampaignDetails(campaignId) {
                         <th>Opened</th>
                         <th>Clicked</th>
                         <th>Submitted</th>
+                        <th>Data</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -241,6 +247,7 @@ async function showCampaignDetails(campaignId) {
                             <td>${r.opened ? '<span class="badge badge-success">Yes</span>' : '<span class="badge badge-danger">No</span>'}</td>
                             <td>${r.clicked ? '<span class="badge badge-success">Yes</span>' : '<span class="badge badge-danger">No</span>'}</td>
                             <td>${r.submitted ? '<span class="badge badge-success">Yes</span>' : '<span class="badge badge-danger">No</span>'}</td>
+                            <td style="font-size: 12px; max-width: 300px; word-break: break-all;">${r.data || '-'}</td>
                         </tr>
                     `).join('')}
                 </tbody>

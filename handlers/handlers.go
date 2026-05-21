@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/gorilla/mux"
@@ -334,8 +335,10 @@ func (h *Handler) PhishingPage(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Отображаем фишинговую страницу
+	// Заменяем {{TARGET_ID}} на реальный ID
+	pageHTML := strings.ReplaceAll(template.PageHTML, "{{TARGET_ID}}", strconv.Itoa(targetID))
 	w.Header().Set("Content-Type", "text/html")
-	w.Write([]byte(template.PageHTML))
+	w.Write([]byte(pageHTML))
 }
 
 func (h *Handler) SubmitCredentials(w http.ResponseWriter, r *http.Request) {

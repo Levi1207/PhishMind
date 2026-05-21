@@ -304,14 +304,24 @@ func (db *DB) GetResults(campaignID int) ([]models.Result, error) {
 	var results []models.Result
 	for rows.Next() {
 		var r models.Result
+		var data, ip, userAgent sql.NullString
 		err := rows.Scan(
 			&r.ID, &r.CampaignID, &r.TargetID, &r.Email,
 			&r.Sent, &r.SentAt, &r.Opened, &r.OpenedAt,
 			&r.Clicked, &r.ClickedAt, &r.Submitted, &r.SubmittedAt,
-			&r.Data, &r.IP, &r.UserAgent,
+			&data, &ip, &userAgent,
 		)
 		if err != nil {
 			return nil, err
+		}
+		if data.Valid {
+			r.Data = data.String
+		}
+		if ip.Valid {
+			r.IP = ip.String
+		}
+		if userAgent.Valid {
+			r.UserAgent = userAgent.String
 		}
 		results = append(results, r)
 	}
@@ -322,6 +332,7 @@ func (db *DB) GetResults(campaignID int) ([]models.Result, error) {
 // GetResultByTargetID возвращает результат по ID цели
 func (db *DB) GetResultByTargetID(targetID int) (*models.Result, error) {
 	var r models.Result
+	var data, ip, userAgent sql.NullString
 	err := db.conn.QueryRow(`
 		SELECT id, campaign_id, target_id, email,
 			sent, sent_at, opened, opened_at,
@@ -333,11 +344,20 @@ func (db *DB) GetResultByTargetID(targetID int) (*models.Result, error) {
 		&r.ID, &r.CampaignID, &r.TargetID, &r.Email,
 		&r.Sent, &r.SentAt, &r.Opened, &r.OpenedAt,
 		&r.Clicked, &r.ClickedAt, &r.Submitted, &r.SubmittedAt,
-		&r.Data, &r.IP, &r.UserAgent,
+		&data, &ip, &userAgent,
 	)
 
 	if err != nil {
 		return nil, err
+	}
+	if data.Valid {
+		r.Data = data.String
+	}
+	if ip.Valid {
+		r.IP = ip.String
+	}
+	if userAgent.Valid {
+		r.UserAgent = userAgent.String
 	}
 	return &r, nil
 }
