@@ -1,75 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PhishMind - Dashboard</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
     <div class="container">
-        <header>
-            <h1>🎣 PhishMind</h1>
-            <p>Phishing Simulation Platform</p>
-        </header>
+      <header>
+        <h1>🎣 PhishMind</h1>
+        <p>Phishing Simulation Platform</p>
+      </header>
 
-        <nav>
-            <button class="nav-btn active" data-view="campaigns">Campaigns</button>
-            <button class="nav-btn" data-view="templates">Templates</button>
-            <button class="nav-btn" data-view="new-campaign">New Campaign</button>
-        </nav>
+      <nav>
+        <button class="nav-btn active" data-view="campaigns">Campaigns</button>
+        <button class="nav-btn" data-view="templates">Templates</button>
+        <button class="nav-btn" data-view="new-campaign">New Campaign</button>
+      </nav>
 
-        <!-- Campaigns View -->
-        <div id="campaigns-view" class="view active">
-            <h2>Campaigns</h2>
-            <div id="campaigns-list"></div>
+      <!-- Campaigns View -->
+      <div id="campaigns-view" class="view active">
+        <h2>Campaigns</h2>
+        <div id="campaigns-list"></div>
+      </div>
+
+      <!-- Templates View -->
+      <div id="templates-view" class="view">
+        <h2>Templates</h2>
+        <div id="templates-list"></div>
+      </div>
+
+      <!-- New Campaign View -->
+      <div id="new-campaign-view" class="view">
+        <h2>Create New Campaign</h2>
+        <form id="campaign-form">
+          <div class="form-group">
+            <label>Campaign Name</label>
+            <input type="text" id="campaign-name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Select Template</label>
+            <select id="campaign-template" required>
+              <option value="">-- Select Template --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Targets (one email per line)</label>
+            <textarea
+              id="campaign-targets"
+              rows="10"
+              placeholder="john@example.com&#10;jane@example.com"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Campaign</button>
+        </form>
+      </div>
+
+      <!-- Campaign Details Modal -->
+      <div id="campaign-modal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2 id="modal-campaign-name"></h2>
+          <div id="modal-campaign-stats"></div>
+          <div id="modal-campaign-results"></div>
+          <div class="modal-actions">
+            <button id="launch-campaign-btn" class="btn btn-success">
+              Launch Campaign
+            </button>
+          </div>
         </div>
-
-        <!-- Templates View -->
-        <div id="templates-view" class="view">
-            <h2>Templates</h2>
-            <div id="templates-list"></div>
-        </div>
-
-        <!-- New Campaign View -->
-        <div id="new-campaign-view" class="view">
-            <h2>Create New Campaign</h2>
-            <form id="campaign-form">
-                <div class="form-group">
-                    <label>Campaign Name</label>
-                    <input type="text" id="campaign-name" required>
-                </div>
-
-                <div class="form-group">
-                    <label>Select Template</label>
-                    <select id="campaign-template" required>
-                        <option value="">-- Select Template --</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Targets (one email per line)</label>
-                    <textarea id="campaign-targets" rows="10" placeholder="john@example.com&#10;jane@example.com"></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary">Create Campaign</button>
-            </form>
-        </div>
-
-        <!-- Campaign Details Modal -->
-        <div id="campaign-modal" class="modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <h2 id="modal-campaign-name"></h2>
-                <div id="modal-campaign-stats"></div>
-                <div id="modal-campaign-results"></div>
-                <div class="modal-actions">
-                    <button id="launch-campaign-btn" class="btn btn-success">Launch Campaign</button>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
 
     <script src="/static/js/app.js"></script>
-</body>
+  </body>
 </html>
