@@ -714,6 +714,5 @@ Copyright (c) 2026 PhishMind Contributors
 
 ---
 
-**Создано с ❤️ для сообщества безопасности**
+**developed by Levi**
 
-*Последнее обновление: 21 мая 2026*
