@@ -663,16 +663,16 @@ Copyright (c) 2026 PhishMind Contributors
 ## 📞 Контакты и поддержка
 
 ### Документация
-- **GitHub**: https://github.com/yourusername/phishmind
-- **Wiki**: https://github.com/yourusername/phishmind/wiki
+- **GitHub**: https://github.com/Levi1207/phishmind
+- **Wiki**: https://github.com/Levi1207/phishmind/wiki
 - **API Docs**: См. `API.md`
 
 ### Сообщество
-- **Issues**: https://github.com/yourusername/phishmind/issues
-- **Discussions**: https://github.com/yourusername/phishmind/discussions
+- **Issues**: https://github.com/Levi1207/phishmind/issues
+- **Discussions**: https://github.com/Levi1207/phishmind/discussions
 
 ### Безопасность
-- **Сообщить об уязвимости**: security@phishmind.local
+- **Сообщить об уязвимости**: sean-seak@mail.ru
 
 ---
 
